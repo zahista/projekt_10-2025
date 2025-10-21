@@ -8,8 +8,7 @@
 </head>
 
 <body>
-    <p><? echo $clearURL ?></p>
-    <h1>O náš page - podívejte se kdo jsme </h1>
+    <p>Dobrý den, uživateli, <?php echo $user; ?></p>
 </body>
 
 </html>

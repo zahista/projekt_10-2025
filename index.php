@@ -1,20 +1,26 @@
-<?php 
+<?php
 
-$routes = 
-[
-    "onas",
-    "rezervace",
+require "controllers/OnasController.php";
+require "controllers/TestController.php";
+require "views.php";
+
+$routes = [
+"/onas" => "showAbout",
+"/rezervace" => "showReservation",
+"/tom" => "showTom",
+"/test" => "showTest",
 ];
 
+$request = [
+    "requested_url" => $_SERVER['REQUEST_URI'],
+    "post" => $_POST,
+    "get" => $_GET,
+];
 
-$URL = $_SERVER['REQUEST_URI'];
-
-$clearURL = str_replace("/", "", $URL);
-
-if(in_array($clearURL, $routes))
+if(array_key_exists($request['requested_url'], $routes))
 {
-    require "{$clearURL}.php"; //require "/onas.php" require "onas.php"
-}else
-{
-    require "error.html";
+    $callback = $routes[$request['requested_url']];
+    $callback($request);
+}else{
+    zobrazHTML("error");
 }
